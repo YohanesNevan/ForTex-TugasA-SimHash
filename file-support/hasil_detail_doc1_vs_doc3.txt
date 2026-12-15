@@ -1,0 +1,143 @@
+Parameter: b=64 bit | shingle=1-gram | ambang kalimat <= 12 bit | ambang dokumen 80%
+
+=== Dokumen doc1_asli.txt: 7 kalimat ===
+[D1-S1] pemerintah kota meluncurkan program bank sampah digital untuk warga di seluruh kecamatan.
+   token      : ['pemerintah', 'kota', 'meluncurkan', 'program', 'bank', 'sampah', 'digital', 'untuk', 'warga', 'di', 'seluruh', 'kecamatan']
+   tf         : {'pemerintah': 1, 'kota': 1, 'meluncurkan': 1, 'program': 1, 'bank': 1, 'sampah': 1, 'digital': 1, 'untuk': 1, 'warga': 1, 'di': 1, 'seluruh': 1, 'kecamatan': 1}
+   vektor V   : [-2, -2, -2, -4, 2, -2, -2, 2, 8, 2, 2, 4, 0, 8, -2, 8, 2, 0, 0, -2, 6, -2, 2, 6, -8, 0, -2, -2, -4, -4, 4, 2, 2, 0, -2, -2, 0, -2, -2, 6, 4, 0, 2, -2, -4, 6, 4, -2, -6, 8, -2, -6, -2, 0, 4, 0, 2, 4, 2, -4, -2, 4, -2, -4]
+   fingerprint: 0000100111110101100010110000001110000001101001100100001011100100  (desimal 717632562811781860)
+[D1-S2] program ini memungkinkan warga menabung sampah anorganik melalui aplikasi di ponsel.
+   token      : ['program', 'ini', 'memungkinkan', 'warga', 'menabung', 'sampah', 'anorganik', 'melalui', 'aplikasi', 'di', 'ponsel']
+   tf         : {'program': 1, 'ini': 1, 'memungkinkan': 1, 'warga': 1, 'menabung': 1, 'sampah': 1, 'anorganik': 1, 'melalui': 1, 'aplikasi': 1, 'di': 1, 'ponsel': 1}
+   vektor V   : [-1, -1, 1, 3, 3, 1, 3, -1, 3, -1, 7, 3, 5, -1, 3, 5, -3, 1, 3, -1, -1, 3, -1, 7, -9, -3, 5, 5, -1, -3, 5, 3, 5, -1, -1, -1, 3, -5, -5, 1, 1, 1, -3, 3, -1, 5, -5, 1, -5, 1, -1, -1, -3, -1, 1, -1, 3, -1, 1, 3, 1, -1, -3, -5]
+   fingerprint: 0011111010111011011001010011001110001001110101010100001010111000  (desimal 4520317923026617016)
+[D1-S3] setiap kilogram sampah yang disetor akan dikonversi menjadi poin yang dapat ditukar dengan kebutuhan pokok.
+   token      : ['setiap', 'kilogram', 'sampah', 'yang', 'disetor', 'akan', 'dikonversi', 'menjadi', 'poin', 'yang', 'dapat', 'ditukar', 'dengan', 'kebutuhan', 'pokok']
+   tf         : {'setiap': 1, 'kilogram': 1, 'sampah': 1, 'yang': 2, 'disetor': 1, 'akan': 1, 'dikonversi': 1, 'menjadi': 1, 'poin': 1, 'dapat': 1, 'ditukar': 1, 'dengan': 1, 'kebutuhan': 1, 'pokok': 1}
+   vektor V   : [-3, -5, -1, 3, 7, -1, -5, -5, -3, -3, -3, -3, -3, -7, -5, -3, 3, 3, -5, -5, 1, 1, -5, 5, -1, 5, -1, -3, -3, -3, 7, 5, 1, 1, 3, -3, -1, -1, -1, -1, 1, 3, 3, -1, -3, 9, 5, 3, -3, 7, -1, -5, 1, -5, 3, 1, 5, -3, 3, -7, -3, -11, -3, -1]
+   fingerprint: 0001100000000000110011010100001111100000111001110100101110100000  (desimal 1729607948330027936)
+[D1-S4] wali kota berharap program ini mampu mengurangi volume sampah yang masuk ke tempat pembuangan akhir hingga tiga puluh persen.
+   token      : ['wali', 'kota', 'berharap', 'program', 'ini', 'mampu', 'mengurangi', 'volume', 'sampah', 'yang', 'masuk', 'ke', 'tempat', 'pembuangan', 'akhir', 'hingga', 'tiga', 'puluh', 'persen']
+   tf         : {'wali': 1, 'kota': 1, 'berharap': 1, 'program': 1, 'ini': 1, 'mampu': 1, 'mengurangi': 1, 'volume': 1, 'sampah': 1, 'yang': 1, 'masuk': 1, 'ke': 1, 'tempat': 1, 'pembuangan': 1, 'akhir': 1, 'hingga': 1, 'tiga': 1, 'puluh': 1, 'persen': 1}
+   vektor V   : [-1, -9, -1, 3, -1, 3, 1, -1, -1, 9, -5, 5, 7, 3, 5, -3, -3, 5, -1, -3, 1, -3, -1, 5, -3, -1, -7, -7, 1, 1, -5, 5, -5, 1, -3, -3, -1, 1, -3, -5, 13, 3, 3, 9, -13, 3, -1, -7, 3, 1, 1, -1, 5, 1, 1, -5, 11, 5, 5, 7, -5, -1, 9, -5]
+   fingerprint: 0001011001011110010010010000110101000100111101001110111011110010  (desimal 1611806037985521394)
+[D1-S5] sebanyak dua puluh petugas lapangan telah dilatih untuk menimbang dan mencatat setoran warga.
+   token      : ['sebanyak', 'dua', 'puluh', 'petugas', 'lapangan', 'telah', 'dilatih', 'untuk', 'menimbang', 'dan', 'mencatat', 'setoran', 'warga']
+   tf         : {'sebanyak': 1, 'dua': 1, 'puluh': 1, 'petugas': 1, 'lapangan': 1, 'telah': 1, 'dilatih': 1, 'untuk': 1, 'menimbang': 1, 'dan': 1, 'mencatat': 1, 'setoran': 1, 'warga': 1}
+   vektor V   : [3, -1, -1, -1, -3, -1, 3, 1, -7, -5, 3, 1, -1, 1, -7, 1, -1, 7, 7, -3, 1, 1, -1, 3, -1, 1, -7, -3, -5, -3, -1, 3, 1, -5, 5, 3, 5, -1, 5, 1, -3, 3, 1, -5, -1, 3, -1, 3, -3, -1, -7, 3, 1, 5, 3, -1, 7, 1, 5, 1, -1, -3, 7, -1]
+   fingerprint: 1000001100110101011011010100000110111011011001010001111011110010  (desimal 9454583121818492658)
+[D1-S6] peluncuran program dilakukan di balai kota pada hari senin pagi.
+   token      : ['peluncuran', 'program', 'dilakukan', 'di', 'balai', 'kota', 'pada', 'hari', 'senin', 'pagi']
+   tf         : {'peluncuran': 1, 'program': 1, 'dilakukan': 1, 'di': 1, 'balai': 1, 'kota': 1, 'pada': 1, 'hari': 1, 'senin': 1, 'pagi': 1}
+   vektor V   : [-2, 0, 4, 2, -4, 0, -2, 0, 2, 4, 0, 4, 4, 6, 0, 2, 2, -6, 0, 0, -4, 0, 0, 4, -4, -4, -2, -4, 2, 2, 0, 0, -2, -2, 2, -2, 2, -2, -6, -2, 4, -4, -2, -4, -2, 8, 0, -4, -4, 6, -4, -2, 0, -6, -2, 0, 2, 0, 2, -2, 2, 2, 0, 0]
+   fingerprint: 0011000011011101100000010000110000101000100001000100000010101100  (desimal 3521112372892942508)
+[D1-S7] warga yang berminat dapat mendaftar secara gratis melalui kantor kelurahan terdekat.
+   token      : ['warga', 'yang', 'berminat', 'dapat', 'mendaftar', 'secara', 'gratis', 'melalui', 'kantor', 'kelurahan', 'terdekat']
+   tf         : {'warga': 1, 'yang': 1, 'berminat': 1, 'dapat': 1, 'mendaftar': 1, 'secara': 1, 'gratis': 1, 'melalui': 1, 'kantor': 1, 'kelurahan': 1, 'terdekat': 1}
+   vektor V   : [-1, -5, 3, 5, 7, 3, 1, -3, -3, 1, 1, 1, -3, -3, -7, -1, -7, -9, 3, 1, -3, 1, -1, 1, 1, 3, 1, 5, -1, 1, 1, -1, 5, 3, 3, 1, 1, -3, -1, 1, -3, 7, 1, -3, -1, -3, -1, -7, 1, -1, 5, -1, 5, 1, 1, -1, -1, 1, 3, 1, -1, -3, -5, -1]
+   fingerprint: 0011111001110000001101011111011011111001011000001010111001110000  (desimal 4499155362605215344)
+
+=== Dokumen doc3_hampir_duplikat.txt: 7 kalimat ===
+[D2-S1] pemerintah kota resmi meluncurkan program bank sampah digital bagi warga di seluruh kecamatan.
+   token      : ['pemerintah', 'kota', 'resmi', 'meluncurkan', 'program', 'bank', 'sampah', 'digital', 'bagi', 'warga', 'di', 'seluruh', 'kecamatan']
+   tf         : {'pemerintah': 1, 'kota': 1, 'resmi': 1, 'meluncurkan': 1, 'program': 1, 'bank': 1, 'sampah': 1, 'digital': 1, 'bagi': 1, 'warga': 1, 'di': 1, 'seluruh': 1, 'kecamatan': 1}
+   vektor V   : [-3, -1, -3, -5, 3, -3, -5, 1, 7, 3, 1, 5, 1, 5, -3, 7, -1, 1, 3, -1, 9, 1, 3, 5, -7, 1, -3, 1, -3, -5, 3, 1, 1, 1, -3, -1, -1, -3, -3, 5, 3, 3, -1, -1, -3, 3, 3, -3, -7, 5, -3, -7, -1, -3, 3, -1, 1, 3, 3, -3, -1, 3, -1, -7]
+   fingerprint: 0000100111111101011011110101001111000001110001100100001011100100  (desimal 719853920973112036)
+[D2-S2] program ini memungkinkan warga menabung sampah anorganik lewat aplikasi di ponsel.
+   token      : ['program', 'ini', 'memungkinkan', 'warga', 'menabung', 'sampah', 'anorganik', 'lewat', 'aplikasi', 'di', 'ponsel']
+   tf         : {'program': 1, 'ini': 1, 'memungkinkan': 1, 'warga': 1, 'menabung': 1, 'sampah': 1, 'anorganik': 1, 'lewat': 1, 'aplikasi': 1, 'di': 1, 'ponsel': 1}
+   vektor V   : [-1, -1, 1, 1, 3, 1, 3, -1, 5, 1, 5, 1, 7, -1, 3, 7, -1, 1, 1, -1, -1, 1, 1, 7, -9, -3, 3, 3, -3, -5, 5, 5, 3, -1, 1, -1, 1, -5, -5, 1, 1, 1, -1, 3, -1, 5, -3, 3, -5, -1, -3, -1, -5, -1, 3, 1, 3, -1, -1, 3, 1, 1, -3, -3]
+   fingerprint: 0011111011111011011001110011001110101001110101010000001110011100  (desimal 4538334521096209308)
+[D2-S3] setiap kilogram sampah yang disetor akan dikonversi menjadi poin yang bisa ditukar dengan kebutuhan pokok.
+   token      : ['setiap', 'kilogram', 'sampah', 'yang', 'disetor', 'akan', 'dikonversi', 'menjadi', 'poin', 'yang', 'bisa', 'ditukar', 'dengan', 'kebutuhan', 'pokok']
+   tf         : {'setiap': 1, 'kilogram': 1, 'sampah': 1, 'yang': 2, 'disetor': 1, 'akan': 1, 'dikonversi': 1, 'menjadi': 1, 'poin': 1, 'bisa': 1, 'ditukar': 1, 'dengan': 1, 'kebutuhan': 1, 'pokok': 1}
+   vektor V   : [-1, -5, -3, 3, 7, -1, -5, -7, -1, -3, -5, -1, -3, -7, -3, -3, 3, 5, -5, -5, 3, -1, -5, 7, -3, 3, -1, -1, -1, -1, 5, 5, 3, -1, 3, -5, -1, -1, 1, -1, 3, 3, 1, -3, -5, 9, 5, 3, -3, 7, -1, -5, 1, -3, 5, -1, 7, -3, 1, -9, -3, -9, -5, -1]
+   fingerprint: 0001100000000000110010010100001110100010111001110100101010100000  (desimal 1729603549243329184)
+[D2-S4] wali kota berharap program ini mampu mengurangi volume sampah yang masuk ke tempat pembuangan akhir hingga tiga puluh persen.
+   token      : ['wali', 'kota', 'berharap', 'program', 'ini', 'mampu', 'mengurangi', 'volume', 'sampah', 'yang', 'masuk', 'ke', 'tempat', 'pembuangan', 'akhir', 'hingga', 'tiga', 'puluh', 'persen']
+   tf         : {'wali': 1, 'kota': 1, 'berharap': 1, 'program': 1, 'ini': 1, 'mampu': 1, 'mengurangi': 1, 'volume': 1, 'sampah': 1, 'yang': 1, 'masuk': 1, 'ke': 1, 'tempat': 1, 'pembuangan': 1, 'akhir': 1, 'hingga': 1, 'tiga': 1, 'puluh': 1, 'persen': 1}
+   vektor V   : [-1, -9, -1, 3, -1, 3, 1, -1, -1, 9, -5, 5, 7, 3, 5, -3, -3, 5, -1, -3, 1, -3, -1, 5, -3, -1, -7, -7, 1, 1, -5, 5, -5, 1, -3, -3, -1, 1, -3, -5, 13, 3, 3, 9, -13, 3, -1, -7, 3, 1, 1, -1, 5, 1, 1, -5, 11, 5, 5, 7, -5, -1, 9, -5]
+   fingerprint: 0001011001011110010010010000110101000100111101001110111011110010  (desimal 1611806037985521394)
+[D2-S5] sebanyak dua puluh petugas lapangan telah dilatih untuk menimbang dan mencatat setoran warga.
+   token      : ['sebanyak', 'dua', 'puluh', 'petugas', 'lapangan', 'telah', 'dilatih', 'untuk', 'menimbang', 'dan', 'mencatat', 'setoran', 'warga']
+   tf         : {'sebanyak': 1, 'dua': 1, 'puluh': 1, 'petugas': 1, 'lapangan': 1, 'telah': 1, 'dilatih': 1, 'untuk': 1, 'menimbang': 1, 'dan': 1, 'mencatat': 1, 'setoran': 1, 'warga': 1}
+   vektor V   : [3, -1, -1, -1, -3, -1, 3, 1, -7, -5, 3, 1, -1, 1, -7, 1, -1, 7, 7, -3, 1, 1, -1, 3, -1, 1, -7, -3, -5, -3, -1, 3, 1, -5, 5, 3, 5, -1, 5, 1, -3, 3, 1, -5, -1, 3, -1, 3, -3, -1, -7, 3, 1, 5, 3, -1, 7, 1, 5, 1, -1, -3, 7, -1]
+   fingerprint: 1000001100110101011011010100000110111011011001010001111011110010  (desimal 9454583121818492658)
+[D2-S6] peluncuran program dilakukan di balai kota pada senin pagi.
+   token      : ['peluncuran', 'program', 'dilakukan', 'di', 'balai', 'kota', 'pada', 'senin', 'pagi']
+   tf         : {'peluncuran': 1, 'program': 1, 'dilakukan': 1, 'di': 1, 'balai': 1, 'kota': 1, 'pada': 1, 'senin': 1, 'pagi': 1}
+   vektor V   : [-1, 1, 5, 1, -3, -1, -3, 1, 3, 3, 1, 3, 5, 7, -1, 3, 3, -5, 1, -1, -5, -1, 1, 3, -5, -3, -1, -5, 1, 1, 1, -1, -1, -1, 1, -1, 3, -1, -5, -3, 3, -3, -1, -3, -3, 7, 1, -3, -3, 5, -5, -3, -1, -7, -1, -1, 1, 1, 1, -1, 3, 1, -1, -1]
+   fingerprint: 0111000111111101101000110000111000101000100001100100000011101100  (desimal 8213900576598409452)
+[D2-S7] warga yang berminat dapat mendaftar gratis melalui kantor kelurahan terdekat.
+   token      : ['warga', 'yang', 'berminat', 'dapat', 'mendaftar', 'gratis', 'melalui', 'kantor', 'kelurahan', 'terdekat']
+   tf         : {'warga': 1, 'yang': 1, 'berminat': 1, 'dapat': 1, 'mendaftar': 1, 'gratis': 1, 'melalui': 1, 'kantor': 1, 'kelurahan': 1, 'terdekat': 1}
+   vektor V   : [0, -4, 2, 4, 6, 2, 0, -2, -2, 0, 0, 2, -2, -4, -6, 0, -6, -10, 2, 0, -2, 2, 0, 2, 0, 2, 2, 4, 0, 0, 2, -2, 4, 2, 2, 2, 2, -2, -2, 0, -2, 6, 0, -2, 0, -4, -2, -8, 0, 0, 6, -2, 6, 0, 0, -2, -2, 2, 4, 0, -2, -4, -4, 0]
+   fingerprint: 0011110000010000001001010111001011111000010000000010100001100000  (desimal 4328000417624500320)
+
+======================================================================
+PERBANDINGAN doc1_asli.txt vs doc3_hampir_duplikat.txt
+
+--- Matriks jarak Hamming (baris=A, kolom=B) ---
+           D2-S1    D2-S2    D2-S3    D2-S4    D2-S5    D2-S6    D2-S7
+   D1-S1      10       28       19       30       27       17       34
+   D1-S2      21        7       26       29       28       28       25
+   D1-S3      21       29        4       27       26       32       23
+   D1-S4      30       34       27        0       29       33       34
+   D1-S5      25       31       24       29        0       36       29
+   D1-S6      27       27       26       27       36        8       29
+   D1-S7      32       28       33       30       27       37       12
+
+--- Pasangan kalimat mirip (jarak <= 12) ---
+D1-S1 <-> D2-S1  jarak=10
+D1-S2 <-> D2-S2  jarak=7
+D1-S3 <-> D2-S3  jarak=4
+D1-S4 <-> D2-S4  jarak=0
+D1-S5 <-> D2-S5  jarak=0
+D1-S6 <-> D2-S6  jarak=8
+D1-S7 <-> D2-S7  jarak=12
+
+--- Rotasi + sortir + cek tetangga ---
+putaran | geser(bit) | pasangan baru | total kandidat
+      0 |          0 |             6 |              6
+      1 |          2 |             1 |              7
+      2 |          4 |             0 |              7
+      3 |          6 |             0 |              7
+      4 |          8 |             0 |              7
+      5 |         10 |             0 |              7
+      6 |         12 |             0 |              7
+      7 |         14 |             0 |              7
+      8 |         16 |             0 |              7
+      9 |         18 |             0 |              7
+     10 |         20 |             0 |              7
+     11 |         22 |             0 |              7
+     12 |         24 |             0 |              7
+     13 |         26 |             0 |              7
+     14 |         28 |             0 |              7
+     15 |         30 |             0 |              7
+     16 |         32 |             0 |              7
+     17 |         34 |             0 |              7
+     18 |         36 |             0 |              7
+     19 |         38 |             0 |              7
+     20 |         40 |             0 |              7
+     21 |         42 |             0 |              7
+     22 |         44 |             0 |              7
+     23 |         46 |             0 |              7
+     24 |         48 |             0 |              7
+     25 |         50 |             0 |              7
+     26 |         52 |             0 |              7
+     27 |         54 |             0 |              7
+     28 |         56 |             0 |              7
+     29 |         58 |             0 |              7
+     30 |         60 |             0 |              7
+     31 |         62 |             0 |              7
+Pasangan ditemukan rotasi-sortir: 7 dari 7 pasangan hasil brute force (100%)
+
+doc1_asli.txt  vs  doc3_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=7  B=7
+  persentase kalimat mirip           : 100.0%
+  [BONUS] fingerprint jarak <= 2      : 28.6%
+  [BONUS] kemiripan bit rata-rata    : 90.8%
+  KESIMPULAN                         : HAMPIR DUPLIKAT
+
+Ringkasan disimpan di: hasil_deteksi.csv

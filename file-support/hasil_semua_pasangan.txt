@@ -1,0 +1,171 @@
+Parameter: b=64 bit | shingle=1-gram | ambang kalimat <= 12 bit | ambang dokumen 80%
+
+doc1_asli.txt  vs  doc2_salinan_persis.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=7  B=7
+  persentase kalimat mirip           : 100.0%
+  [BONUS] fingerprint jarak <= 2      : 100.0%
+  [BONUS] kemiripan bit rata-rata    : 100.0%
+  KESIMPULAN                         : DUPLIKAT (identik)
+
+doc1_asli.txt  vs  doc3_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=7  B=7
+  persentase kalimat mirip           : 100.0%
+  [BONUS] fingerprint jarak <= 2      : 28.6%
+  [BONUS] kemiripan bit rata-rata    : 90.8%
+  KESIMPULAN                         : HAMPIR DUPLIKAT
+
+doc1_asli.txt  vs  doc4_sebagian_dipakai.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=4  B=4
+  persentase kalimat mirip           : 57.1%
+  [BONUS] fingerprint jarak <= 2      : 57.1%
+  [BONUS] kemiripan bit rata-rata    : 84.5%
+  KESIMPULAN                         : SEBAGIAN MIRIP (indikasi penyalinan sebagian)
+
+doc1_asli.txt  vs  doc5_banjir_asli.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.1%
+  KESIMPULAN                         : BERBEDA
+
+doc1_asli.txt  vs  doc6_belajar_pemrograman.txt
+  kalimat A / B                      : 7 / 5
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 62.2%
+  KESIMPULAN                         : BERBEDA
+
+doc1_asli.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.3%
+  KESIMPULAN                         : BERBEDA
+
+doc2_salinan_persis.txt  vs  doc3_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=7  B=7
+  persentase kalimat mirip           : 100.0%
+  [BONUS] fingerprint jarak <= 2      : 28.6%
+  [BONUS] kemiripan bit rata-rata    : 90.8%
+  KESIMPULAN                         : HAMPIR DUPLIKAT
+
+doc2_salinan_persis.txt  vs  doc4_sebagian_dipakai.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=4  B=4
+  persentase kalimat mirip           : 57.1%
+  [BONUS] fingerprint jarak <= 2      : 57.1%
+  [BONUS] kemiripan bit rata-rata    : 84.5%
+  KESIMPULAN                         : SEBAGIAN MIRIP (indikasi penyalinan sebagian)
+
+doc2_salinan_persis.txt  vs  doc5_banjir_asli.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.1%
+  KESIMPULAN                         : BERBEDA
+
+doc2_salinan_persis.txt  vs  doc6_belajar_pemrograman.txt
+  kalimat A / B                      : 7 / 5
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 62.2%
+  KESIMPULAN                         : BERBEDA
+
+doc2_salinan_persis.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.3%
+  KESIMPULAN                         : BERBEDA
+
+doc3_hampir_duplikat.txt  vs  doc4_sebagian_dipakai.txt
+  kalimat A / B                      : 7 / 7
+  kalimat mirip (jarak <= 12)         : A=4  B=4
+  persentase kalimat mirip           : 57.1%
+  [BONUS] fingerprint jarak <= 2      : 14.3%
+  [BONUS] kemiripan bit rata-rata    : 78.8%
+  KESIMPULAN                         : SEBAGIAN MIRIP (indikasi penyalinan sebagian)
+
+doc3_hampir_duplikat.txt  vs  doc5_banjir_asli.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.3%
+  KESIMPULAN                         : BERBEDA
+
+doc3_hampir_duplikat.txt  vs  doc6_belajar_pemrograman.txt
+  kalimat A / B                      : 7 / 5
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 62.9%
+  KESIMPULAN                         : BERBEDA
+
+doc3_hampir_duplikat.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 63.3%
+  KESIMPULAN                         : BERBEDA
+
+doc4_sebagian_dipakai.txt  vs  doc5_banjir_asli.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 62.3%
+  KESIMPULAN                         : BERBEDA
+
+doc4_sebagian_dipakai.txt  vs  doc6_belajar_pemrograman.txt
+  kalimat A / B                      : 7 / 5
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 59.6%
+  KESIMPULAN                         : BERBEDA
+
+doc4_sebagian_dipakai.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 7 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 62.3%
+  KESIMPULAN                         : BERBEDA
+
+doc5_banjir_asli.txt  vs  doc6_belajar_pemrograman.txt
+  kalimat A / B                      : 6 / 5
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 59.9%
+  KESIMPULAN                         : BERBEDA
+
+doc5_banjir_asli.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 6 / 6
+  kalimat mirip (jarak <= 12)         : A=6  B=6
+  persentase kalimat mirip           : 100.0%
+  [BONUS] fingerprint jarak <= 2      : 66.7%
+  [BONUS] kemiripan bit rata-rata    : 96.9%
+  KESIMPULAN                         : HAMPIR DUPLIKAT
+
+doc6_belajar_pemrograman.txt  vs  doc7_banjir_hampir_duplikat.txt
+  kalimat A / B                      : 5 / 6
+  kalimat mirip (jarak <= 12)         : A=0  B=0
+  persentase kalimat mirip           : 0.0%
+  [BONUS] fingerprint jarak <= 2      : 0.0%
+  [BONUS] kemiripan bit rata-rata    : 58.9%
+  KESIMPULAN                         : BERBEDA
+
+Ringkasan disimpan di: hasil_deteksi.csv

@@ -1,0 +1,20 @@
+DEMO 'Malam lebaran' (8 bit) - nilai hash diberikan di slide
+
+kata       tf  hash  biner
+malam       1    75  01001011
+lebaran     1   101  01100101
+bulan       2    70  01000110
+kuburan     2   121  01111001
+purnama     1   126  01111110
+menerangi   1    99  01100011
+dekat       1    67  01000011
+hutan       1    73  01001001
+
+Vektor V     : [-10, 10, 0, -4, 0, -2, 2, 4]
+Fingerprint  : 01000011 (desimal 67)
+
+Rotasi kiri 2 bit (berulang):
+  rotasi  0 bit -> 01000011  desimal 67
+  rotasi  2 bit -> 00001101  desimal 13
+  rotasi  4 bit -> 00110100  desimal 52
+  rotasi  6 bit -> 11010000  desimal 208
