@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimHash Document Checker — ForTex IT9443</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF9F6;
+      --track: #EEEDE8;
+      --border: #E5E2DA;
+      --border-strong: #CCC7BC;
+      --ink: #18181B;
+      --ink-soft: #3F3F46;
+      --muted: #71717A;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
+      --match-bg: #ECFDF5;
+      --match-text: #065F46;
+      --match-border: #A7F3D0;
+      --danger-bg: #FEF2F2;
+      --danger-text: #991B1B;
+      --danger-border: #FECACA;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Light Header (tanpa gradient) */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .eyebrow {
+      font-family: Consolas, "SF Mono", "Courier New", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .topbar p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .spec-tag {
+      font-family: Consolas, "SF Mono", "Courier New", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1160px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--track);
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+    }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+
+    /* Dropzones */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--ink);
+      background: #F2F0EA;
+    }
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .dropzone-label {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+    .dropzone-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .file-picked {
+      margin-top: 10px;
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    /* Korpus checklist */
+    .korpus-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .chip-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .korpus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 9px;
+    }
+    .korpus-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: border-color 0.12s ease;
+    }
+    .korpus-item:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .korpus-item input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--ink);
+    }
+    .korpus-meta {
+      margin-left: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Parameters */
+    details.param-box {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 15px;
+      background: var(--surface-soft);
+    }
+    details.param-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      user-select: none;
+    }
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+    .field small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .action-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      padding: 10px 22px;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: #2E2E34; }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--track); }
+
+    .error-banner {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      display: none;
+    }
+
+    /* Results */
+    #results-section { display: none; }
+    .param-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 7px;
+      margin-bottom: 16px;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .param-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.77rem;
+    }
+    .param-pill.highlight {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .result-grid { grid-template-columns: 1fr; }
+    }
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .result-card:hover { border-color: #A1A1AA; }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pair-names {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .pair-vs {
+      color: var(--muted);
+      font-weight: 400;
+      margin: 0 5px;
+    }
+
+    /* Muted, Refined Semantic Badges */
+    .status-badge {
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-dup  { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
+    .badge-near { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
+    .badge-part { background: #FEF3C7; color: #78350F; border-color: #FCD34D; }
+    .badge-diff { background: #F4F4F5; color: #52525B; border-color: #D4D4D8; }
+
+    .progress-wrap {
+      background: var(--track);
+      border-radius: 999px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .kpi-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .btn-detail {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .btn-detail:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Modal Detail */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.56);
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 14px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 1120px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .modal-head {
+      background: var(--ink);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .modal-head p { margin: 3px 0 0; font-size: 0.82rem; color: #D4D4D8; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid #52525B;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: #27272A; }
+
+    .detail-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 0 20px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .detail-tab {
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .detail-tab:hover { color: var(--ink); }
+    .detail-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .modal-body { padding: 20px 22px 26px; }
+    .detail-pane { display: none; }
+    .detail-pane.active { display: block; }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 10px 0 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .mono {
+      font-family: Consolas, "SF Mono", "Courier New", monospace;
+      font-size: 0.77rem;
+    }
+    .cell-center { text-align: center; font-variant-numeric: tabular-nums; }
+    .cell-zero { background: #14532D; color: #fff; font-weight: 700; }
+    .cell-near { background: #DCFCE7; color: #14532D; font-weight: 700; }
+    .cell-far { color: #A1A1AA; }
+    .row-match { background: var(--match-bg); }
+
+    .callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+    .callout.match {
+      background: var(--match-bg);
+      border-color: var(--match-border);
+      border-left-color: var(--match-text);
+    }
+
+    .iter-card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .iter-head {
+      background: var(--surface-soft);
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .iter-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .iter-body { padding: 14px 15px; }
+
+    .doc-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    .tag-a { background: #E4E4E7; color: #18181B; }
+    .tag-b { background: #FEF3C7; color: #78350F; }
+
+    .sent-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
+    }
+    .sent-meta {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 4px 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+    .sent-meta-key { color: var(--muted); font-weight: 600; }
+
+    .formula-card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+    .formula-card h4 { margin: 0 0 6px; color: var(--ink); font-size: 0.92rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 10px 18px 28px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">Forensic Text · IT9443 · Tugas A</div>
+        <h1>Deteksi Duplikat &amp; Hampir Duplikat Dokumen</h1>
+        <p>Implementasi Algoritma SimHash &amp; Hamming Distance · Prodi Informatika FTI UKDW</p>
+      </div>
+      <div class="spec-tag">64-bit Fingerprint · 3 Iterasi Rotasi</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Card -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Pilih atau Unggah Dokumen Teks (.txt)</span>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="upload_pair">Upload 2 Dokumen (A vs B)</button>
+        <button type="button" class="mode-tab" data-mode="upload_multi">Upload Banyak Dokumen (Batch)</button>
+        <button type="button" class="mode-tab" data-mode="korpus">Pilih dari Folder korpus/</button>
+      </div>
+
+      <form id="compare-form">
+        <!-- Mode 1: Upload 2 file -->
+        <div class="mode-panel active" id="panel-upload_pair">
+          <div class="upload-grid">
+            <label class="dropzone" id="dz-a">
+              <input type="file" name="file_a" id="file-a" accept=".txt,text/plain">
+              <div class="dropzone-label">Unggah Dokumen A (.txt)</div>
+              <div class="dropzone-sub">Klik untuk memilih file atau seret file ke kotak ini</div>
+              <div class="file-picked" id="picked-a" style="display:none;"></div>
+            </label>
+            <label class="dropzone" id="dz-b">
+              <input type="file" name="file_b" id="file-b" accept=".txt,text/plain">
+              <div class="dropzone-label">Unggah Dokumen B (.txt)</div>
+              <div class="dropzone-sub">Klik untuk memilih file atau seret file ke kotak ini</div>
+              <div class="file-picked" id="picked-b" style="display:none;"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mode 2: Upload banyak file -->
+        <div class="mode-panel" id="panel-upload_multi">
+          <label class="dropzone" id="dz-multi" style="display:block;">
+            <input type="file" name="files" id="files-multi" accept=".txt,text/plain" multiple>
+            <div class="dropzone-label">Unggah 2 atau Lebih Dokumen (.txt) Sekaligus</div>
+            <div class="dropzone-sub">Program akan otomatis membandingkan seluruh kombinasi pasangan dokumen</div>
+            <div class="file-picked" id="picked-multi" style="display:none;"></div>
+          </label>
+        </div>
+
+        <!-- Mode 3: Korpus -->
+        <div class="mode-panel" id="panel-korpus">
+          <div class="korpus-actions">
+            <button type="button" class="chip-btn" onclick="pilihSemuaKorpus(true)">Pilih Semua ({{ korpus_list|length }})</button>
+            <button type="button" class="chip-btn" onclick="pilihSemuaKorpus(false)">Hapus Pilihan</button>
+            <button type="button" class="chip-btn" onclick="pilihPreset(['berita1_bumn_antara.txt','berita2_bumn_dinamikasultra.txt'])">Preset: BUMN ANTARA vs Dinamika Sultra</button>
+            <button type="button" class="chip-btn" onclick="pilihPreset(['berita1_bumn_antara.txt','berita3_bumn_metrotv.txt'])">Preset: BUMN ANTARA vs MetroTV</button>
+            <button type="button" class="chip-btn" onclick="pilihPreset(['berita4_heli_antara.txt','berita5_heli_ntvnews.txt'])">Preset: Helikopter ANTARA vs NTVNews</button>
+            <button type="button" class="chip-btn" onclick="pilihPreset(['berita6_futsal_cnn.txt','berita7_samsung_antara.txt'])">Preset: Futsal CNN vs Samsung ANTARA</button>
+          </div>
+          {% if korpus_list %}
+          <div class="korpus-grid">
+            {% for item in korpus_list %}
+            <label class="korpus-item">
+              <input type="checkbox" name="korpus_files" value="{{ item.nama }}">
+              <span>{{ item.nama }}</span>
+              <span class="korpus-meta">{{ item.kalimat }} kal</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="color:var(--muted);font-size:0.88rem;">Folder <code>korpus/</code> belum berisi file <code>.txt</code>.</p>
+          {% endif %}
+        </div>
+
+        <!-- Pengaturan Parameter -->
+        <details class="param-box">
+          <summary>Pengaturan Parameter SimHash &amp; Iterasi (Default: 64-bit, Unigram, Ambang 12 bit, 3 Iterasi)</summary>
+          <div class="param-grid">
+            <div class="field">
+              <label for="param-iterations">Jumlah Iterasi Rotasi</label>
+              <input type="number" id="param-iterations" name="iterations" value="3" min="1" max="32">
+              <small>Default 3 iterasi (geser 0, 2, 4 bit)</small>
+            </div>
+            <div class="field">
+              <label for="param-rot-step">Geser Bit per Iterasi</label>
+              <input type="number" id="param-rot-step" name="rot_step" value="2" min="1" max="16">
+              <small>Default 2 bit ke kiri melingkar</small>
+            </div>
+            <div class="field">
+              <label for="param-bits">Panjang Fingerprint (b bit)</label>
+              <select id="param-bits" name="bits">
+                <option value="64" selected>64 bit (default)</option>
+                <option value="32">32 bit</option>
+                <option value="16">16 bit</option>
+              </select>
+              <small>Resolusi sidik jari kalimat</small>
+            </div>
+            <div class="field">
+              <label for="param-shingle">Ukuran Shingle</label>
+              <select id="param-shingle" name="shingle">
+                <option value="1" selected>1 — Unigram (default)</option>
+                <option value="2">2 — Bigram</option>
+              </select>
+              <small>Token tunggal atau pasangan kata</small>
+            </div>
+            <div class="field">
+              <label for="param-threshold">Ambang Kalimat Mirip (bit)</label>
+              <input type="number" id="param-threshold" name="threshold" value="12" min="0" max="64">
+              <small>Default 12 bit (~81,25% bit sama)</small>
+            </div>
+            <div class="field">
+              <label for="param-min-threshold">Ambang Jarak Minimal (bit)</label>
+              <input type="number" id="param-min-threshold" name="min_threshold" value="2" min="0" max="64">
+              <small>Default 2 bit (hampir identik)</small>
+            </div>
+            <div class="field">
+              <label for="param-doc-threshold">Ambang Hampir Duplikat</label>
+              <input type="number" id="param-doc-threshold" name="doc_threshold" value="0.8" min="0.1" max="1.0" step="0.05">
+              <small>Default 0.8 (80% kalimat mirip)</small>
+            </div>
+            <div class="field">
+              <label for="param-window">Jumlah Tetangga (Window)</label>
+              <input type="number" id="param-window" name="window" value="3" min="1" max="10">
+              <small>Tetangga dicek setelah sortir</small>
+            </div>
+          </div>
+        </details>
+
+        <div class="action-bar">
+          <button type="submit" class="btn-primary" id="btn-submit">Bandingkan Dokumen</button>
+          <span id="status-text" style="font-size:0.85rem;color:var(--muted);"></span>
+        </div>
+
+        <div class="error-banner" id="error-banner"></div>
+      </form>
+    </section>
+
+    <!-- Results Section -->
+    <section class="card" id="results-section">
+      <div class="card-title">
+        <span id="results-heading">2. Hasil Perbandingan Dokumen</span>
+        <button type="button" class="btn-secondary" id="btn-export-csv">Unduh Rekap CSV</button>
+      </div>
+      <div class="param-strip" id="param-strip"></div>
+      <div class="result-grid" id="result-grid"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Detail Perbandingan</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" title="Tutup">&times;</button>
+      </div>
+
+      <div class="detail-tabs">
+        <button type="button" class="detail-tab active" data-pane="pane-iterasi">1. Proses Iterasi &amp; Sortir</button>
+        <button type="button" class="detail-tab" data-pane="pane-matriks">2. Matriks Hamming &amp; Pasangan</button>
+        <button type="button" class="detail-tab" data-pane="pane-kalimat">3. Preprocessing, Vektor V &amp; Fingerprint</button>
+        <button type="button" class="detail-tab" data-pane="pane-keputusan">4. Rumus Keputusan &amp; Metrik Kemiripan</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-pane active" id="pane-iterasi"></div>
+        <div class="detail-pane" id="pane-matriks"></div>
+        <div class="detail-pane" id="pane-kalimat"></div>
+        <div class="detail-pane" id="pane-keputusan"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Kelompok ForTex IT9443 (Tugas A): Efrant Emmanuel Gunawan (71230973) &amp; Yohanes Nevan Adventus Wibawa (71230989)
+  </footer>
+
+  <script>
+    let currentMode = "upload_pair";
+    let lastResponse = null;
+
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        document.getElementById("panel-" + currentMode).classList.add("active");
+        hideError();
+      });
+    });
+
+    function setupDropzone(inputId, dzId, pickedId, isMulti) {
+      const inp = document.getElementById(inputId);
+      const dz = document.getElementById(dzId);
+      const picked = document.getElementById(pickedId);
+
+      function updateLabel() {
+        if (!inp.files || inp.files.length === 0) {
+          picked.style.display = "none";
+          return;
+        }
+        if (isMulti) {
+          const names = Array.from(inp.files).map(f => f.name);
+          picked.textContent = `${names.length} file dipilih: ${names.join(", ")}`;
+        } else {
+          picked.textContent = `Terpilih: ${inp.files[0].name}`;
+        }
+        picked.style.display = "inline-block";
+      }
+
+      inp.addEventListener("change", updateLabel);
+      ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      }));
+      ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove("dragover")));
+    }
+
+    setupDropzone("file-a", "dz-a", "picked-a", false);
+    setupDropzone("file-b", "dz-b", "picked-b", false);
+    setupDropzone("files-multi", "dz-multi", "picked-multi", true);
+
+    function pilihSemuaKorpus(state) {
+      document.querySelectorAll('input[name="korpus_files"]').forEach(cb => cb.checked = state);
+    }
+
+    function pilihPreset(names) {
+      document.querySelectorAll('input[name="korpus_files"]').forEach(cb => {
+        cb.checked = names.includes(cb.value);
+      });
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("error-banner");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function hideError() {
+      document.getElementById("error-banner").style.display = "none";
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function badgeClass(label) {
+      if (label.startsWith("DUPLIKAT")) return "badge-dup";
+      if (label.startsWith("HAMPIR")) return "badge-near";
+      if (label.startsWith("SEBAGIAN")) return "badge-part";
+      return "badge-diff";
+    }
+
+    function progressColor(label) {
+      if (label.startsWith("DUPLIKAT")) return "#15803D";
+      if (label.startsWith("HAMPIR")) return "#1D4ED8";
+      if (label.startsWith("SEBAGIAN")) return "#B45309";
+      return "#A1A1AA";
+    }
+
+    document.getElementById("compare-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const btn = document.getElementById("btn-submit");
+      const status = document.getElementById("status-text");
+      const fd = new FormData();
+      fd.append("mode", currentMode);
+
+      ["bits", "shingle", "threshold", "min_threshold", "doc_threshold", "rot_step", "iterations", "window"].forEach(name => {
+        const el = document.querySelector(`[name="${name}"]`);
+        if (el) fd.append(name, el.value);
+      });
+
+      if (currentMode === "upload_pair") {
+        const fa = document.getElementById("file-a").files[0];
+        const fb = document.getElementById("file-b").files[0];
+        if (!fa || !fb) {
+          showError("Silakan unggah kedua file (.txt): Dokumen A dan Dokumen B terlebih dahulu.");
+          return;
+        }
+        fd.append("file_a", fa);
+        fd.append("file_b", fb);
+      } else if (currentMode === "upload_multi") {
+        const files = document.getElementById("files-multi").files;
+        if (!files || files.length < 2) {
+          showError("Silakan unggah minimal 2 file teks (.txt) untuk mode batch.");
+          return;
+        }
+        Array.from(files).forEach(f => fd.append("files", f));
+      } else if (currentMode === "korpus") {
+        const checked = Array.from(document.querySelectorAll('input[name="korpus_files"]:checked')).map(c => c.value);
+        if (checked.length < 2) {
+          showError("Pilih minimal 2 dokumen dari folder korpus/.");
+          return;
+        }
+        checked.forEach(name => fd.append("korpus_files", name));
+      }
+
+      btn.disabled = true;
+      status.textContent = "Memproses SimHash, jarak Hamming, dan iterasi rotasi...";
+
+      try {
+        const res = await fetch("/api/compare", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || "Terjadi kesalahan saat memproses dokumen.");
+          return;
+        }
+        lastResponse = data;
+        renderResults(data);
+        document.getElementById("results-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        showError("Gagal menghubungi server Flask: " + err.message);
+      } finally {
+        btn.disabled = false;
+        status.textContent = "";
+      }
+    });
+
+    function renderResults(data) {
+      const p = data.parameter;
+      const sec = document.getElementById("results-section");
+      sec.style.display = "block";
+
+      document.getElementById("results-heading").textContent =
+        `2. Hasil Perbandingan (${data.jumlah_dokumen} Dokumen · ${data.jumlah_pasangan} Pasangan)`;
+
+      document.getElementById("param-strip").innerHTML = `
+        <strong>Parameter:</strong>
+        <span class="param-pill">b = ${p.bits} bit</span>
+        <span class="param-pill">${p.shingle}-gram</span>
+        <span class="param-pill">Ambang ≤ ${p.threshold} bit</span>
+        <span class="param-pill highlight">Iterasi: ${p.iterations}× (geser ${p.rot_step} bit)</span>
+        <span class="param-pill">Jarak Minimal ≤ ${p.min_threshold} bit</span>
+        <span class="param-pill">Ambang Dok ${p.doc_threshold}%</span>
+      `;
+
+      const grid = document.getElementById("result-grid");
+      grid.innerHTML = data.hasil.map((h, idx) => `
+        <article class="result-card">
+          <div class="result-header">
+            <div class="pair-names">
+              ${esc(h.dokumen_a)} <span class="pair-vs">vs</span> ${esc(h.dokumen_b)}
+            </div>
+            <span class="status-badge ${badgeClass(h.label)}">${esc(h.label)}</span>
+          </div>
+
+          <div class="progress-wrap" title="Persentase kalimat mirip: ${h.persen_mirip}%">
+            <div class="progress-bar" style="width:${Math.max(h.persen_mirip, 2)}%;background:${progressColor(h.label)};"></div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">Kalimat Mirip (≤ ${p.threshold})</div>
+              <div class="kpi-val">${h.persen_mirip}%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Jumlah Kalimat</div>
+              <div class="kpi-val">A:${h.mirip_A}/${h.nA} · B:${h.mirip_B}/${h.nB}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Jarak Minimal (≤ ${p.min_threshold})</div>
+              <div class="kpi-val">${h.persen_minimal}%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Kemiripan Bit</div>
+              <div class="kpi-val">${h.kemiripan_bit}%</div>
+            </div>
+          </div>
+
+          <div class="result-footer">
+            <span>
+              Rotasi-Sortir: <strong>${h.jumlah_iterasi} iterasi</strong> ·
+              Tertangkap <strong>${h.cover_rotasi}/${h.total_brute_force}</strong> (${h.cakupan_rotasi}%)
+            </span>
+            <button type="button" class="btn-detail" onclick="openDetail(${idx})">
+              Lihat Detail &amp; Iterasi →
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", async () => {
+      if (!lastResponse) return;
+      const res = await fetch("/api/export-csv", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hasil: lastResponse.hasil }),
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hasil_deteksi_simhash.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.querySelectorAll(".detail-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".detail-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".detail-pane").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.pane).classList.add("active");
+      });
+    });
+
+    function closeModal() {
+      document.getElementById("detail-modal").classList.remove("open");
+    }
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function openDetail(index) {
+      const h = lastResponse.hasil[index];
+      const p = lastResponse.parameter;
+
+      document.getElementById("modal-title").textContent = `${h.dokumen_a}  vs  ${h.dokumen_b}`;
+      document.getElementById("modal-subtitle").textContent =
+        `Kesimpulan: ${h.label} · Kalimat Mirip: ${h.persen_mirip}% · Iterasi Rotasi: ${h.jumlah_iterasi}× (geser ${p.rot_step} bit/iterasi)`;
+
+      document.querySelectorAll(".detail-tab").forEach((t, i) => t.classList.toggle("active", i === 0));
+      document.querySelectorAll(".detail-pane").forEach((pane, i) => pane.classList.toggle("active", i === 0));
+
+      renderPaneIterasi(h, p);
+      renderPaneMatriks(h, p);
+      renderPaneKalimat(h, p);
+      renderPaneKeputusan(h, p);
+
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    function renderPaneIterasi(h, p) {
+      const ringkasRows = h.detail_iterasi.map(it => `
+        <tr>
+          <td class="cell-center"><strong>Iterasi ${it.iterasi}</strong></td>
+          <td class="cell-center">${it.geser_bit} bit</td>
+          <td class="cell-center"><strong>${it.jumlah_baru}</strong></td>
+          <td class="cell-center">${it.total_kandidat}</td>
+          <td>${
+            it.pasangan_baru.length
+              ? it.pasangan_baru.map(pb => `<code class="mono">${esc(pb.id_a)} ↔ ${esc(pb.id_b)} (d=${pb.jarak})</code>`).join(", ")
+              : '<span style="color:var(--muted);">Tidak ada pasangan baru</span>'
+          }</td>
+        </tr>
+      `).join("");
+
+      const cards = h.detail_iterasi.map(it => {
+        const urutRows = it.daftar_urut.map(row => {
+          const isMatchUp = row.jarak_atas !== null && row.beda_dok_atas && row.jarak_atas <= p.threshold;
+          const jarakLabel = row.jarak_atas === null
+            ? '<span style="color:var(--muted);">—</span>'
+            : `<strong>${row.jarak_atas}</strong>${isMatchUp ? ' <span style="color:#065F46;">(mirip)</span>' : ''}`;
+          return `
+            <tr class="${isMatchUp ? 'row-match' : ''}">
+              <td class="cell-center">${row.indeks_baru}</td>
+              <td><strong>${esc(row.id)}</strong></td>
+              <td class="cell-center"><span class="doc-tag ${row.sumber === 'A' ? 'tag-a' : 'tag-b'}">Dok ${row.sumber}</span></td>
+              <td class="mono">${esc(row.fp_rot_bin)}</td>
+              <td class="mono">${esc(row.desimal_rot)}</td>
+              <td class="cell-center">${jarakLabel}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const baruHtml = it.pasangan_baru.length
+          ? `<div class="callout match" style="margin-bottom:10px;">
+               <strong>Pasangan mirip baru pada Iterasi ${it.iterasi} (${it.jumlah_baru} pasangan):</strong><br>
+               ${it.pasangan_baru.map(pb =>
+                 `• <strong>${esc(pb.id_a)} ↔ ${esc(pb.id_b)}</strong> (jarak Hamming = <strong>${pb.jarak} bit</strong>)`
+               ).join("<br>")}
+             </div>`
+          : `<div style="font-size:0.83rem;color:var(--muted);margin-bottom:10px;">
+               Tidak ada pasangan mirip baru yang ditemukan pada iterasi ini (total kandidat tetap <strong>${it.total_kandidat}</strong>).
+             </div>`;
+
+        return `
+          <div class="iter-card">
+            <div class="iter-head">
+              <span class="iter-title">Iterasi ${it.iterasi} dari ${h.jumlah_iterasi} — Geser Kiri ${it.geser_bit} bit</span>
+              <span class="mono" style="color:var(--ink-soft);">
+                baru: +${it.jumlah_baru} · total: ${it.total_kandidat}
+              </span>
+            </div>
+            <div class="iter-body">
+              <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-soft);">${esc(it.keterangan)}</p>
+              ${baruHtml}
+              <div class="table-scroll" style="margin-bottom:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="cell-center">Indeks Baru</th>
+                      <th>ID Kalimat</th>
+                      <th class="cell-center">Asal</th>
+                      <th>Fingerprint Biner (Rotasi ${it.geser_bit} bit)</th>
+                      <th>Nilai Desimal Baru (Terurut)</th>
+                      <th class="cell-center">Jarak ke Baris Atas</th>
+                    </tr>
+                  </thead>
+                  <tbody>${urutRows}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("pane-iterasi").innerHTML = `
+        <div class="callout match">
+          <strong>Ringkasan Proses Iterasi Rotasi-Sortir:</strong><br>
+          Program menjalankan tepat <strong>${h.jumlah_iterasi} iterasi</strong> (geser ${p.rot_step} bit per iterasi, mengecek ${p.window} tetangga setelah disortir).
+          Rotasi melingkar <em>tidak mengubah jarak Hamming</em>, namun memindahkan posisi bit agar pasangan mirip yang tadinya berjauhan menjadi bersebelahan setelah disortir.<br>
+          <strong>Hasil cakupan:</strong> Menemukan <strong>${h.cover_rotasi} dari ${h.total_brute_force}</strong> pasangan hasil <em>brute force</em> (<strong>${h.cakupan_rotasi}%</strong>).
+        </div>
+
+        <h4 style="margin:0 0 8px;color:var(--ink);">Rekap Per Iterasi</h4>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="cell-center">Iterasi</th>
+                <th class="cell-center">Geser Bit</th>
+                <th class="cell-center">Pasangan Baru</th>
+                <th class="cell-center">Total Kandidat</th>
+                <th>Pasangan Baru Ditemukan</th>
+              </tr>
+            </thead>
+            <tbody>${ringkasRows}</tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:14px 0 10px;color:var(--ink);">Rincian Urutan Sortir &amp; Nilai Desimal Baru di Setiap Iterasi</h4>
+        ${cards}
+      `;
+    }
+
+    function renderPaneMatriks(h, p) {
+      const headers = h.kalimat_b.map(kb => `<th class="cell-center">${esc(kb.id)}</th>`).join("");
+      const rows = h.kalimat_a.map((ka, i) => {
+        const cells = h.matriks[i].map(val => {
+          let cls = "cell-far";
+          if (val === 0) cls = "cell-zero";
+          else if (val <= p.threshold) cls = "cell-near";
+          return `<td class="cell-center ${cls}">${val}</td>`;
+        }).join("");
+        return `<tr><th>${esc(ka.id)}</th>${cells}</tr>`;
+      }).join("");
+
+      const pairsHtml = h.pasangan_mirip.length
+        ? `<div class="table-scroll">
+             <table>
+               <thead>
+                 <tr>
+                   <th>ID A</th>
+                   <th>Kalimat Dokumen A (${esc(h.dokumen_a)})</th>
+                   <th>ID B</th>
+                   <th>Kalimat Dokumen B (${esc(h.dokumen_b)})</th>
+                   <th class="cell-center">Jarak Hamming</th>
+                 </tr>
+               </thead>
+               <tbody>
+                 ${h.pasangan_mirip.map(pm => `
+                   <tr class="row-match">
+                     <td><strong>${esc(pm.id_a)}</strong></td>
+                     <td>${esc(pm.teks_a)}</td>
+                     <td><strong>${esc(pm.id_b)}</strong></td>
+                     <td>${esc(pm.teks_b)}</td>
+                     <td class="cell-center"><strong>${pm.jarak} bit</strong></td>
+                   </tr>
+                 `).join("")}
+               </tbody>
+             </table>
+           </div>`
+        : `<div class="callout">Tidak ada pasangan kalimat dengan jarak Hamming ≤ ${p.threshold} bit. Seluruh pasangan memiliki selisih bit jauh di atas ambang.</div>`;
+
+      document.getElementById("pane-matriks").innerHTML = `
+        <div class="callout">
+          <strong>Cara membaca Matriks Jarak Hamming:</strong> Baris adalah kalimat <strong>${esc(h.dokumen_a)}</strong> (A), kolom adalah kalimat <strong>${esc(h.dokumen_b)}</strong> (B).
+          Angka di tiap sel adalah jumlah bit berbeda dari ${p.bits} bit hasil operasi <code>XOR</code>.
+          Sel <span style="background:#14532D;color:#fff;padding:1px 6px;border-radius:4px;">0</span> = identik,
+          <span style="background:#DCFCE7;color:#14532D;padding:1px 6px;border-radius:4px;">≤ ${p.threshold}</span> = kalimat mirip.
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>A \\ B</th>${headers}</tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <h4 style="margin:14px 0 8px;color:var(--ink);">Daftar Pasangan Kalimat Mirip (Jarak ≤ ${p.threshold} bit)</h4>
+        ${pairsHtml}
+      `;
+    }
+
+    function renderDocSentences(title, tagClass, list, bits) {
+      return `
+        <h4 style="margin:12px 0 8px;color:var(--ink);">
+          <span class="doc-tag ${tagClass}">${title}</span> (${list.length} kalimat)
+        </h4>
+        ${list.map(k => {
+          const tfStr = Object.entries(k.tf).map(([w, c]) => `${w}: ${c}`).join(", ");
+          return `
+            <div class="sent-card">
+              <div><strong>[${esc(k.id)}]</strong> ${esc(k.teks)}</div>
+              <div class="sent-meta">
+                <div class="sent-meta-key">Token (${k.tokens.length})</div>
+                <div class="mono">${esc(k.tokens.join(", "))}</div>
+                <div class="sent-meta-key">Bobot TF</div>
+                <div class="mono">{ ${esc(tfStr)} }</div>
+                <div class="sent-meta-key">Vektor V (${bits}d)</div>
+                <div class="mono">[${k.V.join(", ")}]</div>
+                <div class="sent-meta-key">Fingerprint</div>
+                <div class="mono"><strong>${esc(k.fp_bin)}</strong> (desimal: ${esc(k.fp_dec)})</div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderPaneKalimat(h, p) {
+      document.getElementById("pane-kalimat").innerHTML = `
+        <div class="callout">
+          <strong>Proses Pembentukan Sidik Jari SimHash:</strong>
+          Teks diubah ke huruf kecil → dipecah per kalimat + ID → dibentuk shingle (${p.shingle}-gram) &amp; bobot TF →
+          tiap shingle di-hash dengan <strong>SHA-256</strong> dipotong ${p.bits} bit → dijumlahkan ke Vektor <code>V</code>
+          (bit <code>1</code> ditambah <code>+tf</code>, bit <code>0</code> dikurangi <code>-tf</code>) →
+          akhirnya <code>V[i] &gt; 0</code> menjadi bit <code>1</code>, sedangkan <code>V[i] ≤ 0</code> menjadi bit <code>0</code>.
+        </div>
+        ${renderDocSentences("Dokumen A: " + esc(h.dokumen_a), "tag-a", h.kalimat_a, p.bits)}
+        ${renderDocSentences("Dokumen B: " + esc(h.dokumen_b), "tag-b", h.kalimat_b, p.bits)}
+      `;
+    }
+
+    function renderPaneKeputusan(h, p) {
+      const ex = h.penjelasan;
+      document.getElementById("pane-keputusan").innerHTML = `
+        <div class="callout match">
+          <strong>Kesimpulan Akhir:</strong> <span class="status-badge ${badgeClass(h.label)}" style="margin-left:6px;">${esc(h.label)}</span>
+          <p style="margin:8px 0 0;">${esc(ex.alasan)}</p>
+        </div>
+
+        <div class="formula-card">
+          <h4>1. Persentase Kalimat Mirip (Ambang ≤ ${p.threshold} bit)</h4>
+          <p style="margin:0 0 6px;font-size:0.85rem;color:var(--ink-soft);">
+            Jarak Hamming terdekat tiap kalimat A: <code class="mono">[${h.dA.join(", ")}]</code> (${h.mirip_A} dari ${h.nA} mirip)<br>
+            Jarak Hamming terdekat tiap kalimat B: <code class="mono">[${h.dB.join(", ")}]</code> (${h.mirip_B} dari ${h.nB} mirip)
+          </p>
+          <div class="mono"><strong>Rumus:</strong> ${esc(ex.rumus_mirip)}</div>
+        </div>
+
+        <div class="formula-card">
+          <h4>2. Persentase Fingerprint Jarak Sangat Minimal (≤ ${p.min_threshold} bit)</h4>
+          <p style="margin:0 0 6px;font-size:0.85rem;color:var(--ink-soft);">
+            Menghitung kalimat yang jarak Hamming-nya sangat kecil (≤ ${p.min_threshold} bit, nyaris/benar-benar identik):
+            A = ${ex.min_A} kalimat, B = ${ex.min_B} kalimat.
+          </p>
+          <div class="mono"><strong>Rumus:</strong> ${esc(ex.rumus_minimal)}</div>
+        </div>
+
+        <div class="formula-card">
+          <h4>3. Kemiripan Bit Rata-rata</h4>
+          <p style="margin:0 0 6px;font-size:0.85rem;color:var(--ink-soft);">
+            Total jarak terdekat semua kalimat A &amp; B = <strong>${ex.sum_jarak_terdekat} bit</strong> dari total ${p.bits} × (${h.nA} + ${h.nB}) bit.
+          </p>
+          <div class="mono"><strong>Rumus:</strong> ${esc(ex.rumus_kemiripan_bit)}</div>
+        </div>
+
+        <div class="formula-card">
+          <h4>4. Aturan Klasifikasi Dokumen</h4>
+          <ul style="margin:4px 0 0 18px;font-size:0.85rem;color:var(--ink-soft);">
+            <li><strong>DUPLIKAT (identik):</strong> seluruh kalimat A &amp; B memiliki jarak terdekat = 0 bit.</li>
+            <li><strong>HAMPIR DUPLIKAT:</strong> persentase kalimat mirip ≥ ${p.doc_threshold}%.</li>
+            <li><strong>SEBAGIAN MIRIP:</strong> 40% ≤ persentase kalimat mirip &lt; ${p.doc_threshold}%.</li>
+            <li><strong>BERBEDA:</strong> persentase kalimat mirip &lt; 40%.</li>
+          </ul>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
